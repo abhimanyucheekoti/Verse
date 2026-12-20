@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+web/dist/
+test-results/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+server/data/
+__pycache__/
+*.pyc
+/assets/under-one-sky.wav
