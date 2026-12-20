@@ -2,6 +2,8 @@
 
 A React Native / Expo mobile-player prototype for Android and iPhone. “Verse” is a working name.
 
+[Live portfolio website](https://abhimanyucheekoti.github.io/Verse/) · [Open the player demo](https://abhimanyucheekoti.github.io/Verse/demo/index.html) · [Publishing guide](WEBSITE.md)
+
 This project grew from an original product idea and was implemented with AI-assisted development. It includes a [portfolio website and publishing workflow](WEBSITE.md), alongside the native app, browser demo, translation server, and tests.
 
 ## Try it
@@ -67,7 +69,7 @@ npm start
 
 Use an SDK 54-compatible Expo Go client or a development build. See [Expo's version guidance](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/). Android emulator execution needs the Android SDK; iOS simulator execution requires macOS/Xcode.
 
-Use the declared Node version before installing dependencies. Native dependencies, full native type checking, device builds, and visual/browser interaction checks remain unverified in the original restricted development environment. Generate and commit the npm lockfile after a successful install; no lockfile has been fabricated.
+Use the declared Node version before installing dependencies. GitHub Actions successfully installs dependencies, checks native TypeScript, builds the showcase, and passes all 50 automated app/backend/PC-launcher checks. Native device builds, real model execution, and visual/browser interaction checks remain unverified. Generate and commit the npm lockfile after a successful install; no lockfile has been fabricated.
 
 ## Validate and build
 
