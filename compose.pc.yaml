@@ -1,0 +1,10 @@
+# PC profile: keep one model worker to avoid duplicating model memory on this PC.
+# Start with scripts/pc_server.py so the port binds to the detected private LAN IP.
+services:
+  libretranslate:
+    environment:
+      LT_THREADS: "1"
+    cpus: 2
+  verse-api:
+    cpus: 0.5
+    mem_limit: 256m

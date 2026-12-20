@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Verse is a music and language-learning prototype. Try synchronized side-by-side lyrics, long-press translation, and a local music library, then explore the implementation on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verse — Listen beyond your language">
+  <meta property="og:description" content="An interactive music-player prototype and product engineering case study. Try the player and explore the source.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:image" content="{{SITE_URL}}/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Verse — Listen beyond your language</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="#" aria-label="Verse home">verse<span aria-hidden="true">✳</span></a>
+    <nav aria-label="Project navigation"><a href="#idea">The idea</a><a href="#build">The build</a><a class="nav-source" href="https://github.com/abhimanyucheekoti/Verse" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A MUSIC & LANGUAGE-LEARNING PROTOTYPE</p>
+        <h1 id="hero-title">Listen beyond<br><em>your language.</em></h1>
+        <p class="hero-description">You already love the sound.<br>Now get a little closer to the words.</p>
+        <p class="intro">Verse pairs original lyrics with their translation, side by side. Follow the music, hold a line to explore its meaning, and save the phrases that stay with you.</p>
+        <div class="hero-actions"><a class="button primary" href="./demo/index.html">Try the player</a><a class="button secondary" href="https://github.com/abhimanyucheekoti/Verse" target="_blank" rel="noopener noreferrer">Explore the source</a></div>
+        <p class="demo-note">Interactive browser prototype · No sign-up</p>
+        <div class="stack" aria-label="Project technologies"><span>React Native</span><span>TypeScript</span><span>Node.js</span><span>LibreTranslate</span></div>
+      </div>
+      <div class="demo-stage" id="player">
+        <div class="stage-caption"><span>THE LISTENING ROOM</span><a href="./demo/index.html">Open full-screen</a></div>
+        <div class="phone"><iframe src="./demo/index.html" title="Interactive Verse music player demo" allow="autoplay" loading="eager"></iframe></div>
+        <p class="stage-note">Original instrumental audio + sample practice lyrics</p>
+      </div>
+    </section>
+
+    <section class="idea-section" id="idea" aria-labelledby="idea-title">
+      <div class="wrap idea-grid"><div><p class="eyebrow">THE PRODUCT IDEA</p><h2 id="idea-title">A familiar feeling.<br><em>Unfamiliar words.</em></h2></div><div class="idea-copy"><p>You can love a song before understanding a single line. Music from another country can spark curiosity about its language, too.</p><p>Verse explores a small bridge between the two: keep the original lyrics visible, put meaning beside them, and let the listener choose how deeply to explore.</p><p class="small-label">Designed around listening first, learning along the way.</p></div></div>
+    </section>
+
+    <section class="try-section wrap" aria-labelledby="try-title">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE DEMO</p><h2 id="try-title">Small interactions.<br><em>A different way to listen.</em></h2></div><p>Start with a bundled session. Everything below works in the browser prototype.</p></div>
+      <div class="interaction-list">
+        <article><span class="feature-icon" aria-hidden="true">文</span><div><h3>Read two languages together</h3><p>Choose a translation language. Original and translated lyrics share a row, so the meaning stays beside the line even when text wraps.</p></div><span class="feature-tag">SIDE BY SIDE</span></article>
+        <article><span class="feature-icon hold-icon" aria-hidden="true">◎</span><div><h3>Stay with a single line</h3><p>Turn full translation off, then hold a lyric. A sheet reveals its meaning, pronunciation where available, and a replay control for timed lines.</p></div><span class="feature-tag">LONG PRESS</span></article>
+        <article><span class="feature-icon" aria-hidden="true">♫</span><div><h3>Bring your own music</h3><p>Import an audio file and plain-text or LRC lyrics. Add your own translations, save phrases, and keep the library in this browser.</p></div><span class="feature-tag">LOCAL LIBRARY</span></article>
+      </div>
+      <aside class="honesty-note"><strong>About this public demo</strong><p>The bundled sessions use sample translations and an original instrumental, without sung vocals. Automatic translation of imported lyrics needs the self-hosted backend; that backend is not connected to this public demo.</p></aside>
+    </section>
+
+    <section class="build-section" id="build" aria-labelledby="build-title"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">PRODUCT MEETS ENGINEERING</p><h2 id="build-title">More than a player screen.</h2></div><a class="text-link" href="https://github.com/abhimanyucheekoti/Verse" target="_blank" rel="noopener noreferrer">Read the implementation</a></div>
+      <div class="architecture" aria-label="Project architecture"><div><span>THE EXPERIENCE</span><h3>Player</h3><p>React Native app<br>React browser demo</p></div><div><span>THE LYRIC MODEL</span><h3>Aligned lines</h3><p>LRC timestamps<br>Plain-text support</p></div><div><span>THE LOCAL LIBRARY</span><h3>On-device data</h3><p>AsyncStorage + files<br>IndexedDB in browser</p></div><div><span>THE TRANSLATION LAYER</span><h3>Self-hosted engine</h3><p>Node API adapter<br>Keyless LibreTranslate</p></div></div>
+      <div class="engineering-grid"><article><h3>Timing comes from the lyrics</h3><p>LRC cues drive highlighting, seeking, and replay. Plain text stays untimed. Original lines and timestamps are preserved when translations arrive.</p></article><article><h3>The listener controls sharing</h3><p>The translation flow asks for session consent. It sends lyric text, not audio. Successful results are cached locally, and supplied translations are kept.</p></article><article><h3>Failures are part of the design</h3><p>Validation covers malformed lyrics and mismatched translations. The backend checks installed model pairs, limits requests, and handles unavailable services.</p></article></div>
+      <div class="verification"><div><span class="verification-number">50</span><span>automated checks<br>passing locally</span></div><p>43 app/backend tests and 7 PC-launcher checks cover the core logic. Translation responses are simulated in tests. Real model execution, native device builds, and browser interaction testing remain unverified.</p></div>
+    </div></section>
+
+    <section class="status-section wrap" aria-labelledby="status-title"><div><p class="eyebrow">AN HONEST SNAPSHOT</p><h2 id="status-title">Built to explore.<br><em>Still growing.</em></h2><p class="status-intro">This is a working prototype and an evolving product idea. The repository includes setup instructions and the remaining release work.</p></div><div class="status-table"><div><span>Side-by-side lyrics & line exploration</span><strong class="ready">Try in demo</strong></div><div><span>Audio/lyrics import & saved phrases</span><strong class="ready">Try in demo</strong></div><div><span>Automatic translation for imports</span><strong>Backend setup needed</strong></div><div><span>Android / iPhone application</span><strong>Source available</strong></div><div><span>Play Store publication</span><strong>Not released</strong></div></div></section>
+
+    <section class="closing wrap"><p class="eyebrow">THE NEXT CONVERSATION</p><h2>Curious about the idea<br>or the implementation?</h2><p>Explore the code, try the player, or find me on GitHub.</p><div class="hero-actions"><a class="button primary" href="https://github.com/abhimanyucheekoti/Verse" target="_blank" rel="noopener noreferrer">View the project</a><a class="button secondary" href="https://github.com/abhimanyucheekoti" target="_blank" rel="noopener noreferrer">GitHub profile</a></div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#" aria-label="Back to top">verse<span aria-hidden="true">✳</span></a><p>Music, understood. A product & engineering exploration.</p><button id="copy-link" type="button">Copy project link</button><span class="sr-only" id="copy-status" role="status"></span></footer>
+</body>
+</html>

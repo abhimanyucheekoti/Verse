@@ -1,0 +1,1 @@
+The original demo instrumental is generated reproducibly by `scripts/generate-audio.mjs` during `npm install` and preview builds. The resulting WAV is ignored by Git; no third-party recording is distributed. You can regenerate it with `node scripts/generate-audio.mjs`.

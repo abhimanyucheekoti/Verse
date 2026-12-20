@@ -1,0 +1,38 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    restart: unless-stopped
+    environment:
+      LT_LOAD_ONLY: en,hi,de,ru,ja,ko
+      LT_DISABLE_WEB_UI: "true"
+      LT_DISABLE_FILES_TRANSLATION: "true"
+      LT_CHAR_LIMIT: "5000"
+      LT_BATCH_LIMIT: "128"
+      LT_REQ_LIMIT: "-1"
+    volumes:
+      - translation-models:/home/libretranslate/.local
+    expose:
+      - "5000"
+    healthcheck:
+      test: ["CMD-SHELL", "./venv/bin/python scripts/healthcheck.py"]
+      interval: 20s
+      timeout: 5s
+      retries: 90
+      start_period: 60s
+  verse-api:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      libretranslate:
+        condition: service_healthy
+    environment:
+      LIBRETRANSLATE_URL: http://libretranslate:5000
+      ALLOWED_ORIGINS: ${VERSE_WEB_ORIGINS:-http://localhost:5173}
+      DAILY_TRANSLATION_CHARACTERS: ${VERSE_DAILY_CHARACTERS:-100000}
+    ports:
+      - "${VERSE_BIND_ADDRESS:-127.0.0.1}:8080:8080"
+    volumes:
+      - translation-usage:/data
+volumes:
+  translation-models:
+  translation-usage:
