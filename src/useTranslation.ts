@@ -65,7 +65,7 @@ export function useTranslation({ track, target, full, selectedLine, visible, cli
   async function request(scope: Scope = {}) {
     if (!missingTranslationLines(latest.current.track, latest.current.target, scope.line).length || controller.current) return;
     setError('');
-    if (!client.configured) { setError('Online translation is unavailable in this build. Your lyrics remain on your device.'); return; }
+    if (!client.configured) { setError(client.onDevice ? 'ML Kit is missing from this build. Install the Verse test APK instead of Expo Go.' : 'Online translation is unavailable in this build. Your lyrics remain on your device.'); return; }
     const snapshot = latest.current;
     const sequence = generation.current;
     const modelSequence = ++capabilitySequence.current;
@@ -75,7 +75,7 @@ export function useTranslation({ track, target, full, selectedLine, visible, cli
       if (modelSequence !== capabilitySequence.current) return;
       setCapabilities(installed);
       if (generation.current !== sequence || latest.current.track.id !== snapshot.track.id || latest.current.target !== snapshot.target) return;
-      if (!supportsTranslation(installed, snapshot.track.language, snapshot.target)) { setError('Online models for this language pair are not installed. You can supply a translation manually.'); return; }
+      if (!supportsTranslation(installed, snapshot.track.language, snapshot.target)) { setError(client.onDevice ? 'ML Kit does not support this language pair. You can supply a translation manually.' : 'Online models for this language pair are not installed. You can supply a translation manually.'); return; }
     } catch (e) { if (modelSequence === capabilitySequence.current) setCapabilityError(e instanceof Error ? e.message : 'Translation models are unavailable.'); return; }
     finally { if (modelSequence === capabilitySequence.current) setChecking(false); }
     if (!allowed) { asked.current.add(`${latest.current.track.id}:${latest.current.target}`); setConsent(scope); }

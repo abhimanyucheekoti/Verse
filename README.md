@@ -6,6 +6,10 @@ A React Native / Expo mobile-player prototype for Android and iPhone. “Verse�
 
 This project grew from an original product idea and was implemented with AI-assisted development. It includes a [portfolio website and publishing workflow](WEBSITE.md), alongside the native app, browser demo, translation server, and tests.
 
+## Android APK with Google ML Kit
+
+Android now translates imported lyrics on the phone using Google ML Kit. First use downloads language models over Wi-Fi; downloaded language pairs work offline. No API key or translation server is needed for Android. See [APK installation and test instructions](ANDROID-TEST.md). The browser preview and iOS still use the optional server described below.
+
 ## Try it
 
 Open [dist/Verse-preview.html](dist/Verse-preview.html) in a browser. It bundles the app preview and demo audio into one offline file; no server is needed. The preview uses React DOM and shares lyric, import-validation, and saved-phrase logic with the native app. It does not validate native rendering.
@@ -18,7 +22,7 @@ Choose **Discover → Add your own song**, or tap **+** in the native listening 
 4. Optionally supply a translation and its language. It needs one translated line per original line. Timed translations must use the same timestamps.
 5. Tap **Add to my music**. The song opens in the player and appears under **My music**.
 
-Native imports are copied into app-private persistent storage. Browser imports are stored in IndexedDB, with audio blobs kept out of localStorage. This is **local importing**, not a shared public music catalogue or server upload. Files and metadata remain available after reopening the app/browser, subject to device/browser storage limits and clearing. Importing itself does not send lyrics to a translation provider. Online translation separately asks for permission for the current app session.
+Native imports are copied into app-private persistent storage. Browser imports are stored in IndexedDB, with audio blobs kept out of localStorage. This is **local importing**, not a shared public music catalogue or server upload. Files and metadata remain available after reopening the app/browser, subject to device/browser storage limits and clearing. Importing itself does not send lyrics to a translation provider. Translation separately asks for permission for the current app session; Android asks before downloading ML Kit models and translating on device.
 
 You can remove imported songs from My music. The original selected file is kept. Associated saved-phrase references are removed from the app library.
 
@@ -31,7 +35,7 @@ You can remove imported songs from My music. The original selected file is kept.
 - Playback controls use the recording's real duration. Line replay stops at the next cue or the recording's end. Full-track repeat turns off for line replay.
 - Manually scrolling pauses automatic following; tap **Follow current line** to resume.
 - Saved phrases persist on-device. Imported saved phrases restore with the custom catalogue.
-- Imported songs support automatic translation through a self-hosted LibreTranslate backend requiring no API key. With full translation on, missing lines in the selected language are translated after consent. With it off, long-pressing a line translates just that line. Supplied translations are preserved, generated results are saved locally, and missing results never substitute demo text. You can cancel, retry, or turn off session permission under Privacy policy.
+- Android imported songs use on-device Google ML Kit Translation; browser/iOS use a self-hosted LibreTranslate backend requiring no API key. With full translation on, missing lines in the selected language are translated after consent. With it off, long-pressing a line translates just that line. Supplied translations are preserved, generated results are saved locally, and missing results never substitute demo text. You can cancel, retry, or turn off session permission under Privacy policy.
 
 LRC supports `[mm:ss]`, `[mm:ss.xx]`, `[mm:ss.xxx]`, metadata headers, millisecond offsets, repeated timestamps for repeated lyrics, and empty timed cues for instrumental gaps. Invalid, negative, duplicate, or mixed timed/untimed lines are rejected. Blank lines in plain text are separators. Lyrics are limited to 1 MB, 2,000 cues, and 2,000 characters per line.
 
@@ -67,20 +71,21 @@ npm run typecheck
 npm start
 ```
 
-Use an SDK 54-compatible Expo Go client or a development build. See [Expo's version guidance](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/). Android emulator execution needs the Android SDK; iOS simulator execution requires macOS/Xcode.
+Use the standalone test APK for Android ML Kit translation; Expo Go cannot load the custom native translator. The remaining screens can use an SDK 54-compatible Expo Go client or a development build. See [Expo's version guidance](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/). Android emulator execution needs the Android SDK; iOS simulator execution requires macOS/Xcode.
 
 Use the declared Node version before installing dependencies. GitHub Actions successfully installs dependencies, checks native TypeScript, builds the showcase, and passes all 50 automated app/backend/PC-launcher checks. Native device builds, real model execution, and visual/browser interaction checks remain unverified. Generate and commit the npm lockfile after a successful install; no lockfile has been fabricated.
 
 ## Validate and build
 
 ```bash
-npm test                             # 43 data/import/translation tests
+npm test                             # 52 data/import/translation/ML Kit adapter tests
 npm run build:preview                # TypeScript + Vite + offline HTML
 npm run build:showcase               # portfolio page and embedded demo
 node scripts/check-native-syntax.mjs # native syntax only, not full type checking
 npm run preview                      # development server, localhost:5173
 npm run pc:server                    # configure/start this PC for same-Wi-Fi access
 npm run test:pc                      # 7 PC-launcher checks
+npm run build:android:local          # standalone ML Kit test APK (JDK/Android SDK required)
 npm run build:android:preview        # EAS internal-test APK
 npm run build:android                # EAS production Android App Bundle
 ```

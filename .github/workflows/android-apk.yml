@@ -1,0 +1,68 @@
+name: Build ML Kit test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/mlkit-translation-apk']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verse-mlkit-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: '1'
+      GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test translation and application logic
+        run: npm test
+      - name: Check native TypeScript
+        run: npm run typecheck
+      - name: Prepare bundled Google Translate attribution
+        run: node scripts/prepare-android-assets.mjs
+      - name: Generate Android project with local ML Kit module
+        run: npx expo prebuild --platform android --no-install
+      - name: Build standalone APK with bundled JavaScript
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --max-workers=2
+      - name: Inspect test APK
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          cp android/app/build/outputs/apk/release/app-release.apk artifacts/Verse-MLKit-test.apk
+          APK_SIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APK_SIGNER" verify --verbose artifacts/Verse-MLKit-test.apk
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('artifacts/Verse-MLKit-test.apk') as apk:
+              names = apk.namelist()
+              assert 'assets/index.android.bundle' in names, 'Standalone JavaScript bundle missing'
+              assert 'lib/arm64-v8a/libtranslate_jni.so' in names, 'ML Kit ARM64 library missing'
+              assert 'lib/armeabi-v7a/libtranslate_jni.so' in names, 'ML Kit ARM32 library missing'
+              print('Verified standalone JS bundle and ML Kit native libraries for ARM64/ARM32.')
+          PY
+          sha256sum artifacts/Verse-MLKit-test.apk > artifacts/Verse-MLKit-test.apk.sha256
+      - name: Upload installable test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Verse-MLKit-test-apk
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30

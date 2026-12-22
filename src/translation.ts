@@ -5,6 +5,7 @@ export type TranslationRequest = { source: Language; target: Language; lines: st
 export type LanguageCapability = { code: Language; name: string; targets: Language[] };
 export type TranslationClient = {
   configured: boolean;
+  onDevice?: boolean;
   translate(request: TranslationRequest, signal?: AbortSignal): Promise<string[]>;
   languages(signal?: AbortSignal): Promise<LanguageCapability[]>;
 };

@@ -12,7 +12,7 @@
     "build:preview": "node scripts/generate-audio.mjs && tsc -p web/tsconfig.json && vite build --config web/vite.config.ts && node scripts/export-preview.mjs",
     "build:showcase": "node scripts/build-showcase.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node tests/catalog.test.mjs && node tests/translation.test.mjs",
+    "test": "node tests/catalog.test.mjs && node tests/translation.test.mjs && node tests/mlkit-translation.test.mjs",
     "server": "node --env-file=server/.env server/index.mjs",
     "translation:up": "docker compose up -d --build",
     "translation:down": "docker compose down",
@@ -20,7 +20,8 @@
     "pc:server:stop": "python3 scripts/pc_server.py --stop",
     "test:pc": "python3 -m unittest discover -s tests -p 'pc_server_test.py' -v",
     "build:android": "npx eas-cli build --platform android --profile production",
-    "build:android:preview": "npx eas-cli build --platform android --profile preview"
+    "build:android:preview": "npx eas-cli build --platform android --profile preview",
+    "build:android:local": "node scripts/build-android-apk.mjs"
   },
   "engines": {
     "node": ">=22.13.0"

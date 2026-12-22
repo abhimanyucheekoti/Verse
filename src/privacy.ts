@@ -10,3 +10,16 @@ export const privacySections = [
   { title: 'Model availability', text: 'Automatic translation is available only for language pairs installed on the server. The standard setup includes English, Hindi, German, Russian, Japanese, and Korean. Tamil and Telugu remain available for bundled and manually supplied translations; online support requires compatible additional models.' },
   { title: 'Translation accuracy', text: 'Online results are machine translations and can miss slang, poetic meaning, or cultural context. Supplied translations are kept. Bundled practice translations may also need correction. Review important meanings rather than relying on an automatic translation alone.' },
 ] as const;
+
+// Android's ML Kit integration does not send lyrics to the optional web/iOS backend.
+export const androidPrivacySections = [
+  privacySections[0],
+  privacySections[1],
+  { title: 'On-device translation', text: 'Android uses Google ML Kit Translation. Lyric text is processed on this phone, not sent to Verse’s server or Google for translation. Before first use in an app session, Verse asks to enable automatic translation and download missing language models over Wi-Fi. Models are about 30 MB each. Downloaded models and saved translations can be used offline. Supplied translations are preserved.' },
+  { title: 'Language models and Google services', text: 'Missing language models are downloaded from Google over Wi-Fi. Google may process model-download requests and SDK operational diagnostics under its policies. This is separate from lyric translation, which runs on your device. Cancelling stops further lyric processing and saving; an active model download may still finish. Uninstalling the app removes its downloaded models and local library.' },
+  privacySections[4],
+  privacySections[5],
+  { title: 'Model availability', text: 'The language picker uses the languages supported by the installed ML Kit SDK. Unsupported choices are marked Manual only. A supported model does not need to be downloaded before choosing its language; Verse downloads it when you first translate over Wi-Fi.' },
+  { title: 'Translation accuracy', text: 'Automatic translations are powered by Google Translate through ML Kit. Machine translation can miss slang, poetic meaning, and cultural context. Supplied translations are kept. Review important meanings. Google Translate information: https://cloud.google.com/translate' },
+  { title: 'Google translation disclaimer', text: 'THIS SERVICE MAY CONTAIN TRANSLATIONS POWERED BY GOOGLE. GOOGLE DISCLAIMS ALL WARRANTIES RELATED TO THE TRANSLATIONS, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OF ACCURACY, RELIABILITY, AND ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.' },
+] as const;

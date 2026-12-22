@@ -1,4 +1,7 @@
 node_modules/
+/android/
+/ios/
+/artifacts/
 .expo/
 dist/
 web/dist/
@@ -15,3 +18,4 @@ server/data/
 __pycache__/
 *.pyc
 /assets/under-one-sky.wav
+/assets/google-translate-attribution.png
