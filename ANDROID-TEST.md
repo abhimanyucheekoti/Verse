@@ -24,7 +24,7 @@ npm run typecheck
 npm run build:android:local
 ```
 
-Output: `artifacts/Verse-MLKit-test.apk`. Native build preparation downloads Google's official attribution image and bundles it for offline display. The Expo local module is automatically linked during prebuild. Use the `preview` EAS profile as an alternative, running `node scripts/prepare-android-assets.mjs` first and ensuring the generated attribution asset is included in the EAS upload.
+Output: `artifacts/Verse-MLKit-test.apk`. Native build preparation downloads Google's official attribution image and bundles it for offline display. The Expo local module is automatically linked during prebuild. Use the `preview` EAS profile as an alternative. The install hook also prepares the attribution image in cloud builds.
 
 The dedicated GitHub workflow builds an APK on the isolated `codex/mlkit-translation-apk` branch, runs application/adapter tests and full native TypeScript checks, verifies APK signing, and checks that both ML Kit native libraries and the standalone JavaScript bundle are packaged. Device model downloads and translation quality still need physical-device testing.
 

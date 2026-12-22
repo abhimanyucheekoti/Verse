@@ -31,8 +31,13 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Check Expo native dependency compatibility
+        run: npx expo install --check
       - name: Test translation and application logic
         run: npm test
       - name: Check native TypeScript
