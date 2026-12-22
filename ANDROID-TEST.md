@@ -2,6 +2,10 @@
 
 Android uses Google ML Kit Translation (`com.google.mlkit:translate:17.0.3`) through the local Expo module in `modules/verse-translation`. Google Translate powers automatic translation on the phone; see [Google's translation information](https://cloud.google.com/translate). No API key, Expo account, or PC translation server is needed to use the installed APK.
 
+## Verified build
+
+[Download Verse-MLKit-test-apk](https://github.com/abhimanyucheekoti/Verse/actions/runs/51056527888/artifacts/17547810001) (ZIP, approximately 36 MB; GitHub sign-in may be required). Built from commit `704be8fa658b72c141c2209b6e870bd621e8ec42` on December 22, 2026. The [successful build](https://github.com/abhimanyucheekoti/Verse/actions/runs/51056527888) passed all 52 application/adapter tests, full native TypeScript checks, Expo dependency compatibility, native compilation, signing verification, and ARM64/ARM32 ML Kit library and JavaScript-bundle checks. The artifact is retained until January 21, 2027. Physical-device model execution has not been verified in this environment.
+
 ## Install and test
 
 1. Download the **Verse-MLKit-test-apk** artifact from the successful **Build ML Kit test APK** GitHub Actions run. Unzip it and install `Verse-MLKit-test.apk` on an Android phone (Android 7/API 24 or newer). Allow installation from your browser/file manager when Android asks.

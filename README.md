@@ -8,7 +8,7 @@ This project grew from an original product idea and was implemented with AI-assi
 
 ## Android APK with Google ML Kit
 
-Android now translates imported lyrics on the phone using Google ML Kit. First use downloads language models over Wi-Fi; downloaded language pairs work offline. No API key or translation server is needed for Android. See [APK installation and test instructions](ANDROID-TEST.md). The browser preview and iOS still use the optional server described below.
+Android now translates imported lyrics on the phone using Google ML Kit. First use downloads language models over Wi-Fi; downloaded language pairs work offline. No API key or translation server is needed for Android. [Download the test APK artifact](https://github.com/abhimanyucheekoti/Verse/actions/runs/51056527888/artifacts/17547810001) (ZIP; extract the APK). See [APK installation and test instructions](ANDROID-TEST.md). The browser preview and iOS still use the optional server described below.
 
 ## Try it
 
@@ -73,7 +73,7 @@ npm start
 
 Use the standalone test APK for Android ML Kit translation; Expo Go cannot load the custom native translator. The remaining screens can use an SDK 54-compatible Expo Go client or a development build. See [Expo's version guidance](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/). Android emulator execution needs the Android SDK; iOS simulator execution requires macOS/Xcode.
 
-Use the declared Node version before installing dependencies. GitHub Actions successfully installs dependencies, checks native TypeScript, builds the showcase, and passes all 50 automated app/backend/PC-launcher checks. Native device builds, real model execution, and visual/browser interaction checks remain unverified. Generate and commit the npm lockfile after a successful install; no lockfile has been fabricated.
+Use the declared Node version before installing dependencies. GitHub Actions successfully installs dependencies, checks native TypeScript, builds the showcase, and passes all 50 automated app/backend/PC-launcher checks. The Android ML Kit test APK now compiles successfully and passes signing and package-content checks. Real model execution on a phone and visual/browser interaction checks remain unverified. Generate and commit the npm lockfile after a successful install; no lockfile has been fabricated.
 
 ## Validate and build
 
@@ -90,7 +90,7 @@ npm run build:android:preview        # EAS internal-test APK
 npm run build:android                # EAS production Android App Bundle
 ```
 
-EAS builds require internet, an Expo account, and project/signing setup. No Android binary has been built here. See [RELEASE.md](RELEASE.md) for remaining Google Play work; this prototype is **not yet verified for store submission**.
+EAS builds require internet, an Expo account, and project/signing setup. A test-signed standalone Android APK is available through [the ML Kit build](https://github.com/abhimanyucheekoti/Verse/actions/runs/51056527888); production signing and store publishing are still separate. See [RELEASE.md](RELEASE.md) for remaining Google Play work; this prototype is **not yet verified for store submission**.
 
 Automated tests include the client/HTTP handler/engine/cache path with a **simulated LibreTranslate engine**, model-pair availability, validation, cancellation, absence of API keys, rate limits, concurrency, and quota persistence. They do not verify downloaded model output or native rendering.
 

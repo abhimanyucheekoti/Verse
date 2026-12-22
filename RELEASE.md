@@ -2,13 +2,15 @@
 
 Checked against official guidance on December 20, 2026. The code now supports local song/lyrics importing. This document does not certify approval or a successful native build.
 
+The Android ML Kit test APK was built and its signing and contents verified on December 22, 2026. See [the APK and device test instructions](ANDROID-TEST.md). This is a test-signed build; production release work below is still pending.
+
 ## Configuration prepared
 
 - `eas.json`: an internal APK profile and production Android App Bundle profile, with remote version increments.
 - `app.json`: Android compile/target API 36, version code, and disabled Android backup for app-private music files.
 - System document picking, without broad audio-library/storage or microphone permissions.
 - In-app privacy text, session consent before online lyric transmission, cached translations, and local deletion controls.
-- Self-hosted LibreTranslate integration, requiring no provider API key; model containers and hosting remain unverified here.
+- Android uses on-device Google ML Kit Translation, with first-use Wi-Fi model downloads. Browser/iOS retain the optional self-hosted LibreTranslate integration. Real device model output and server hosting remain unverified here.
 
 New ordinary mobile apps currently need to target Android 16/API 36 or higher. The configured target must still be verified in the built manifest. [Google target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)
 
