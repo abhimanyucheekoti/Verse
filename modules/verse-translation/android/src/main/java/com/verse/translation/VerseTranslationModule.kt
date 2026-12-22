@@ -46,13 +46,21 @@ class VerseTranslationModule : Module() {
 
       // The user consents before this call. Existing models work without a network;
       // first-use downloads wait for Wi-Fi rather than consuming mobile data.
-      translator.downloadModelIfNeeded(DownloadConditions.Builder().requireWifi().build())
-        .addOnSuccessListener {
-          if (!session.finished.get()) translateNext(id, session, lines, 0, mutableListOf())
+      synchronized(session) {
+        if (!session.finished.get()) {
+          try {
+            translator.downloadModelIfNeeded(DownloadConditions.Builder().requireWifi().build())
+              .addOnSuccessListener {
+                if (!session.finished.get()) translateNext(id, session, lines, 0, mutableListOf())
+              }
+              .addOnFailureListener { error ->
+                fail(id, session, "ERR_TRANSLATION_MODEL", "Could not prepare language models. Connect to Wi-Fi and retry.", error)
+              }
+          } catch (error: Exception) {
+            fail(id, session, "ERR_TRANSLATION_MODEL", "Could not prepare language models. Connect to Wi-Fi and retry.", error)
+          }
         }
-        .addOnFailureListener { error ->
-          fail(id, session, "ERR_TRANSLATION_MODEL", "Could not prepare language models. Connect to Wi-Fi and retry.", error)
-        }
+      }
     }
 
     AsyncFunction("cancel") { id: String ->
@@ -67,34 +75,42 @@ class VerseTranslationModule : Module() {
   }
 
   private fun translateNext(id: String, session: Session, lines: List<String>, index: Int, output: MutableList<String>) {
-    if (session.finished.get()) return
-    if (index == lines.size) {
-      if (session.finished.compareAndSet(false, true)) {
-        sessions.remove(id, session)
-        session.translator.close()
-        session.promise.resolve(output)
-      }
-      return
-    }
-    // Run one line at a time, preserving alignment and avoiding thousands of
-    // simultaneous native tasks when a complete song is translated.
-    session.translator.translate(lines[index])
-      .addOnSuccessListener { translated ->
-        if (!session.finished.get()) {
-          output.add(translated)
-          translateNext(id, session, lines, index + 1, output)
+    synchronized(session) {
+      try {
+        if (session.finished.get()) return
+        if (index == lines.size) {
+          if (session.finished.compareAndSet(false, true)) {
+            sessions.remove(id, session)
+            session.translator.close()
+            session.promise.resolve(output)
+          }
+          return
         }
-      }
-      .addOnFailureListener { error ->
+        // Run one line at a time, preserving alignment and avoiding thousands of
+        // simultaneous native tasks when a complete song is translated.
+        session.translator.translate(lines[index])
+          .addOnSuccessListener { translated ->
+            if (!session.finished.get()) {
+              output.add(translated)
+              translateNext(id, session, lines, index + 1, output)
+            }
+          }
+          .addOnFailureListener { error ->
+            fail(id, session, "ERR_TRANSLATION_FAILED", "On-device translation failed. Please retry.", error)
+          }
+      } catch (error: Exception) {
         fail(id, session, "ERR_TRANSLATION_FAILED", "On-device translation failed. Please retry.", error)
       }
+    }
   }
 
   private fun fail(id: String, session: Session, code: String, message: String, error: Throwable?) {
-    if (session.finished.compareAndSet(false, true)) {
-      sessions.remove(id, session)
-      session.translator.close()
-      session.promise.reject(code, message, error)
+    synchronized(session) {
+      if (session.finished.compareAndSet(false, true)) {
+        sessions.remove(id, session)
+        session.translator.close()
+        session.promise.reject(code, message, error)
+      }
     }
   }
 }
